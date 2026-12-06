@@ -50,17 +50,14 @@ Settings (`⌘,`) control the lookback window (default: 30 days).
 
 ### Building
 
-The Makefile has most useful commands:
-
-* make clean
-* make debug
-* make release
+The Makefile wraps the build (it runs `xcodegen generate` first); `make help` lists targets:
 
 ```bash
-cd SnapRead
-xcodegen generate
-xcodebuild -project SnapRead.xcodeproj -scheme SnapRead -configuration Debug -derivedDataPath build build
-open build/Build/Products/Debug/SnapRead.app
+make debug      # Debug build
+make release    # Release build
+make clean      # remove build/ and the generated .xcodeproj
+
+open build/Build/Products/Release/SnapRead.app
 ```
 
 Grant **Full Access** when the Photos permission dialog appears. The `.xcodeproj` is generated from `project.yml` and not checked in.
