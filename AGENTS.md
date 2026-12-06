@@ -2,22 +2,26 @@
 
 SnapRead is a native macOS (SwiftUI) app that triages recent iPhone screenshots: it OCRs each one, interprets it with the on-device Apple Intelligence LLM, extracts links, and lets the user open/copy links, archive, or batch-delete screenshots from Photos.
 
-The app lives in `SnapRead/`. The `snapread.py` CLI at the repo root is a legacy Python proof of concept — leave it alone unless explicitly asked.
+The app sources live in `SnapRead/` at the repo root. The legacy Python proof of concept (`snapread.py` CLI) lives in `orig-python/` — leave it alone unless explicitly asked.
 
 ## Building
 
-The `.xcodeproj` is generated from `SnapRead/project.yml` via [XcodeGen](https://github.com/yonaskolb/XcodeGen) and is not checked in. Never edit `project.pbxproj` directly — change `project.yml` and regenerate.
+The `.xcodeproj` is generated from `project.yml` (repo root) via [XcodeGen](https://github.com/yonaskolb/XcodeGen) and is not checked in. Never edit `project.pbxproj` directly — change `project.yml` and regenerate. The `Makefile` wraps the steps (`make help` lists targets):
 
 ```bash
-cd SnapRead
-xcodegen generate
-xcodebuild -project SnapRead.xcodeproj -scheme SnapRead -configuration Debug -derivedDataPath build build
-open build/Build/Products/Debug/SnapRead.app
+make debug     # xcodegen generate + Debug build
+make release   # xcodegen generate + Release build
+make clean     # remove build/ and the generated .xcodeproj
+open build/Build/Products/Release/SnapRead.app
 ```
+
+**After any change, always run `make release`** to confirm the Release configuration builds.
 
 Requires macOS 26 (Tahoe) and Xcode 26 — the app uses the FoundationModels framework. Builds are ad-hoc signed (no Developer ID), so macOS may re-prompt for Photos permission after a rebuild.
 
-## Code layout (`SnapRead/SnapRead/`)
+## Code layout
+
+Sources are in `SnapRead/`; `Support/` holds `Info.plist` and `SnapRead.entitlements` (both generated/managed via `project.yml`).
 
 - `SnapReadApp.swift` — app entry point
 - `Models/ScreenshotItem.swift` — a screenshot plus its OCR/interpretation state
