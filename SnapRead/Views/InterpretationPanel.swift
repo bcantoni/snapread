@@ -18,11 +18,11 @@ struct InterpretationPanel: View {
                     CategoryBadge(category: interpretation.category)
 
                     Text(interpretation.title)
-                        .font(.title3.bold())
+                        .font(.title2.bold())
                         .textSelection(.enabled)
 
                     Text(interpretation.summary)
-                        .font(.callout)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                         .textSelection(.enabled)
 
@@ -59,7 +59,7 @@ struct InterpretationPanel: View {
                 if !item.urls.isEmpty {
                     Divider()
                     Text("Links")
-                        .font(.caption.smallCaps())
+                        .font(.callout.smallCaps())
                         .foregroundStyle(.secondary)
                     ForEach(item.urls, id: \.absoluteString) { url in
                         LinkRow(url: url)
@@ -70,13 +70,13 @@ struct InterpretationPanel: View {
                     Divider()
                     DisclosureGroup(isExpanded: $showOCRText) {
                         Text(item.ocrText)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                             .textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } label: {
                         Text("Recognized text")
-                            .font(.caption.smallCaps())
+                            .font(.callout.smallCaps())
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -112,7 +112,7 @@ struct LinkRow: View {
                 NSWorkspace.shared.open(url)
             } label: {
                 Text(url.absoluteString)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.blue)
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -132,7 +132,7 @@ struct LinkRow: View {
                 }
             } label: {
                 Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                    .font(.caption)
+                    .font(.body)
             }
             .buttonStyle(.borderless)
             .help("Copy link")
